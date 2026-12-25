@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>"Open Now" Business Hours Badge for your website</title>
+  <meta name="description" content="Show visitors whether your shop is open right now, in your own time zone, with split shifts, overnight hours and Ramadan timings. Copy one line of code. Free.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>Open Now Badge</h1></header>
+  <main>
+    <section class="card">
+      <p class="lead">Set your opening hours, then copy the code into your website. The badge updates every minute and uses your shop's time zone, wherever the visitor is.</p>
+      <div class="row">
+        <label class="field"><span>Time zone</span><select id="tz"><option>Asia/Muscat</option><option>Asia/Dubai</option><option>Asia/Riyadh</option><option>Asia/Qatar</option><option>Asia/Bahrain</option><option>Asia/Kuwait</option><option>Asia/Kolkata</option><option>Europe/London</option></select></label>
+        <label class="field"><span>Language</span><select id="lang"><option value="en">English</option><option value="ar">العربية</option></select></label>
+      </div>
+      <div class="day muted"><span>Day</span><span>Opens</span><span>Closes</span><span>Opens again</span><span>Closes</span></div>
+      <div id="days"></div>
+      <p class="muted">Leave a day empty when you are closed. A closing time earlier than the opening time means after midnight.</p>
+    </section>
+    <section class="card" aria-live="polite">
+      <h2>Preview</h2>
+      <div class="prev"><span class="open-badge" id="preview"></span></div>
+      <h2>Code for your website</h2>
+      <textarea id="code" readonly></textarea>
+      <div class="actions"><button type="button" id="copy">Copy code</button></div>
+      <p class="muted">Ramadan hours and closed dates: add <code>"special"</code> and <code>"closed"</code> to the data, see the README.</p>
+    </section>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/business-hours-badge">Source on GitHub</a> · MIT</footer>
+  <script src="badge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

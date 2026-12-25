@@ -1,0 +1,1 @@
+{ "name": "business-hours-badge", "version": "1.0.0", "description": "Embeddable open-now badge", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "badge.js", "scripts": { "test": "node --test" } }
