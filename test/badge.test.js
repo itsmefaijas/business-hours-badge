@@ -35,3 +35,25 @@ test('arabic text', () => {
   assert.equal(B.text({ open: true, closesAt: '22:00' }, 'ar'), 'مفتوح الآن · يغلق 10 م');
   assert.equal(B.text({ open: false }, 'en'), 'Closed');
 });
+
+test('closing soon within 30 minutes', () => {
+  const st = B.status(S, at('2027-01-03T08:40:00Z')); // Sun 12:40, closes 13:00
+  assert.equal(st.soon, true);
+  assert.equal(B.text(st, 'en'), 'Closing soon · 1 PM');
+  assert.equal(B.status(Object.assign({}, S, { soonMinutes: 0 }), at('2027-01-03T08:40:00Z')).soon, undefined);
+});
+
+test('weekly table rows start Saturday and mark today', () => {
+  const rows = B.week(S, at('2027-01-03T06:00:00Z')); // Sunday
+  assert.equal(rows.length, 7);
+  assert.equal(rows[0].dow, 6);
+  assert.equal(rows.find(r => r.today).dow, 0);
+  assert.deepEqual(rows.find(r => r.dow === 4).blocks, [['16:00', '02:00']]);
+  assert.deepEqual(rows.find(r => r.dow === 5).blocks, []);
+});
+
+test('schema.org opening hours', () => {
+  const sc = B.schema({ week: { 0: [['09:00', '13:00'], ['16:00', '22:00']] } });
+  assert.equal(sc.length, 2);
+  assert.equal(sc[0].dayOfWeek, 'https://schema.org/Sunday');
+});

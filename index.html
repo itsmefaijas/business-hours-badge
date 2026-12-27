@@ -28,6 +28,18 @@
       <div class="day muted"><span>Day</span><span>Opens</span><span>Closes</span><span>Opens again</span><span>Closes</span></div>
       <div id="days"></div>
       <p class="muted">Leave a day empty when you are closed. A closing time earlier than the opening time means after midnight.</p>
+      <div class="actions"><button type="button" id="copyFirst">Use Saturday's hours for every day</button></div>
+      <h3>Holidays and Ramadan</h3>
+      <label class="field"><span>Closed on these dates</span><input id="closed" placeholder="2027-03-10, 2027-03-11">
+        <small>Dates as YYYY-MM-DD, separated by commas.</small></label>
+      <div class="row">
+        <label class="field"><span>Special hours from</span><input id="spFrom" type="date"></label>
+        <label class="field"><span>to</span><input id="spTo" type="date"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Opens (every day in that period)</span><input id="spOpen" type="time"></label>
+        <label class="field"><span>Closes</span><input id="spClose" type="time"></label>
+      </div>
     </section>
     <section class="card" aria-live="polite">
       <h2>Preview</h2>
@@ -35,7 +47,16 @@
       <h2>Code for your website</h2>
       <textarea id="code" readonly></textarea>
       <div class="actions"><button type="button" id="copy">Copy code</button></div>
-      <p class="muted">Ramadan hours and closed dates: add <code>"special"</code> and <code>"closed"</code> to the data, see the README.</p>
+      <h2>Weekly hours table</h2>
+      <div class="prev"><div class="open-hours" id="tablePreview"></div></div>
+      <textarea id="tableCode" readonly></textarea>
+      <div class="actions"><button type="button" id="copyTable">Copy table code</button></div>
+      <h2>For Google and other search engines</h2>
+      <p class="muted">Paste this into your page's &lt;head&gt; so search results can show your hours.</p>
+      <textarea id="schema" readonly></textarea>
+      <div class="actions"><button type="button" id="copySchema">Copy</button></div>
+      <p class="muted" id="msg" role="status"></p>
+
     </section>
   </main>
   <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/business-hours-badge">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>

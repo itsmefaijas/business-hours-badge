@@ -16,6 +16,21 @@ Show website visitors whether your shop is **open right now**: "Open now · clos
 - `closed`: `["2027-03-10"]` for holidays
 - `lang`: `"ar"` for Arabic; add `data-plain` to the span to style it yourself (the span gets `data-open="true|false"`)
 
+- `soonMinutes`: the badge turns amber and says "Closing soon" this many minutes before closing (default 30, 0 to turn off)
+- `firstDay`: first day of the weekly table (default 6, Saturday)
+
+### Weekly hours table
+
+```html
+<div class="open-hours" data-hours='{"tz":"Asia/Muscat","week":{…}}'></div>
+```
+
+Shows the whole week with today in bold, using the same data and the same script.
+
+### Builder
+
+The builder sets closed dates and a Ramadan or seasonal period for you, copies one day's hours to the whole week, and also gives a **schema.org** opening-hours snippet so search engines can show your hours. It remembers your hours on this device.
+
 No tracking, no cookies, one small script.
 
 ## Tests
